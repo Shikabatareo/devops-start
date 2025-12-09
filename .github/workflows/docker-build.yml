@@ -1,0 +1,15 @@
+name: DevOps CI Test
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+jobs:
+  build_check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Try to build Docker Image
+        run: docker build . --file Dockerfile --tag my-test-image:latest
